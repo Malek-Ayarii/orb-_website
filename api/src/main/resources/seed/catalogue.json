@@ -1,0 +1,305 @@
+{
+  "categories": [
+    {
+      "slug": "bagues",
+      "name": "Bagues",
+      "nameTn": "خواتم",
+      "nameEn": "Rings",
+      "tagline": "Fines, empilables, ajustables.",
+      "taglineTn": "رقاق، يتركّبو، يتعدّلو.",
+      "taglineEn": "Fine, stackable, adjustable."
+    },
+    {
+      "slug": "boucles",
+      "name": "Boucles d’oreilles",
+      "nameTn": "حلق",
+      "nameEn": "Earrings",
+      "tagline": "Créoles et puces du quotidien.",
+      "taglineTn": "دواير وحلق صغير لكل نهار.",
+      "taglineEn": "Everyday hoops and studs."
+    },
+    {
+      "slug": "colliers",
+      "name": "Colliers",
+      "nameTn": "سلاسل",
+      "nameEn": "Necklaces",
+      "tagline": "À porter seuls ou à superposer.",
+      "taglineTn": "تلبسهم وحدهم ولا فوق بعضهم.",
+      "taglineEn": "Worn alone or layered."
+    },
+    {
+      "slug": "packs",
+      "name": "Packs",
+      "nameTn": "باكات",
+      "nameEn": "Packs",
+      "tagline": "Des pièces assorties, dans leur écrin.",
+      "taglineTn": "قطع متماشين، في علبتهم.",
+      "taglineEn": "Matching pieces, in their box."
+    }
+  ],
+  "products": [
+    {
+      "category": "colliers",
+      "slug": "collier-coeur",
+      "name": "Collier cœur",
+      "nameTn": "سلسلة قلب",
+      "nameEn": "Heart necklace",
+      "description": "Un petit cœur poli sur une chaîne fine. Il se porte au creux du cou, chaque jour.",
+      "descriptionTn": "قلب صغير يلمع على سلسلة رقيقة. تلبسو كل نهار.",
+      "descriptionEn": "A small polished heart on a fine chain. It sits at the hollow of the neck, every day.",
+      "price": 119,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 14,
+      "featured": true,
+      "tags": [
+        "new",
+        "her",
+        "hearts",
+        "layering"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "boucles",
+      "slug": "creoles-fines",
+      "name": "Créoles fines",
+      "nameTn": "حلق دواير رقيق",
+      "nameEn": "Fine hoops",
+      "description": "Des créoles légères, presque un trait. On oublie qu’on les porte.",
+      "descriptionTn": "دواير خفاف، تنسى اللي لابستهم.",
+      "descriptionEn": "Light hoops, barely a line. You forget you’re wearing them.",
+      "price": 79,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 22,
+      "featured": true,
+      "tags": [
+        "her",
+        "hoops"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "bagues",
+      "slug": "bague-solitaire",
+      "name": "Bague solitaire",
+      "nameTn": "خاتم سوليتير",
+      "nameEn": "Solitaire ring",
+      "description": "Un zircon rond tenu par des griffes fines. L’anneau s’ajuste à votre doigt.",
+      "descriptionTn": "زيركون مدوّر على خاتم رقيق، يتعدّل على صبعك.",
+      "descriptionEn": "A round zircon held by fine prongs. The band adjusts to your finger.",
+      "price": 139,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "Zircon",
+      "stock": 9,
+      "featured": true,
+      "tags": [
+        "her"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "packs",
+      "slug": "pack-duo-lune",
+      "name": "Pack Duo Lune",
+      "nameTn": "باك ديو القمرة",
+      "nameEn": "Moon duo pack",
+      "description": "Le collier croissant et ses puces assorties, présentés dans leur écrin.",
+      "descriptionTn": "سلسلة القمرة والحلق متاعها، في علبة هدية.",
+      "descriptionEn": "The crescent necklace and its matching studs, presented in their box.",
+      "price": 189,
+      "compareAtPrice": 228,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 8,
+      "featured": true,
+      "tags": [
+        "new",
+        "her"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "boucles",
+      "slug": "puces-perle",
+      "name": "Puces perle",
+      "nameTn": "حلق بالجوهر",
+      "nameEn": "Pearl studs",
+      "description": "Une perle ronde et blanche, sertie sur argent. La pièce qui va avec tout.",
+      "descriptionTn": "جوهرة بيضاء مدوّرة على الفضة. تمشي مع كل شي.",
+      "descriptionEn": "One round white pearl set on silver. The piece that goes with everything.",
+      "price": 95,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "Perle",
+      "stock": 16,
+      "featured": true,
+      "tags": [
+        "her"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "bagues",
+      "slug": "bague-jonc",
+      "name": "Bague jonc",
+      "nameTn": "خاتم رقيق",
+      "nameEn": "Band ring",
+      "description": "Un jonc lisse et fin, à porter seul ou empilé. Ajustable.",
+      "descriptionTn": "خاتم أملس ورقيق، وحدو ولا مركّب. يتعدّل.",
+      "descriptionEn": "A smooth, slim band to wear alone or stacked. Adjustable.",
+      "price": 69,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 25,
+      "featured": true,
+      "tags": [
+        "her",
+        "layering"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "colliers",
+      "slug": "collier-initiale",
+      "name": "Collier initiale",
+      "nameTn": "سلسلة بالحرف",
+      "nameEn": "Initial necklace",
+      "description": "Une médaille gravée de votre lettre. Indiquez-la dans la note de commande.",
+      "descriptionTn": "ميدالية منقوش فيها الحرف متاعك. اكتبو في الملاحظة وقت الكوموند.",
+      "descriptionEn": "A disc engraved with your letter. Tell us which one in the order note.",
+      "price": 129,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 12,
+      "featured": true,
+      "tags": [
+        "new",
+        "her",
+        "initials",
+        "layering"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "bagues",
+      "slug": "chevaliere",
+      "name": "Chevalière",
+      "nameTn": "خاتم شوفاليار",
+      "nameEn": "Signet ring",
+      "description": "Un plateau ovale laissé nu, prêt à être gravé.",
+      "descriptionTn": "وجه بيضاوي فارغ، حاضر للنقش.",
+      "descriptionEn": "An oval face left bare, ready to engrave.",
+      "price": 179,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 7,
+      "featured": true,
+      "tags": [
+        "him"
+      ],
+      "sizes": [
+        "58",
+        "60",
+        "62",
+        "64",
+        "66"
+      ]
+    },
+    {
+      "category": "colliers",
+      "slug": "chaine-gourmette",
+      "name": "Chaîne maille gourmette",
+      "nameTn": "سلسلة غورميت",
+      "nameEn": "Curb chain",
+      "description": "Une maille gourmette souple et dense, avec un beau poids sur la peau.",
+      "descriptionTn": "سلسلة غورميت مليانة، وزنها باهي على الرقبة.",
+      "descriptionEn": "A supple, dense curb link with a good weight on the skin.",
+      "price": 199,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 10,
+      "featured": true,
+      "tags": [
+        "him"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "bagues",
+      "slug": "anneau-classique",
+      "name": "Anneau classique",
+      "nameTn": "خاتم كلاسيك",
+      "nameEn": "Classic band",
+      "description": "Un anneau large, brossé à la main.",
+      "descriptionTn": "خاتم عريض، مخدوم باليد.",
+      "descriptionEn": "A wide band, brushed by hand.",
+      "price": 149,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 11,
+      "featured": true,
+      "tags": [
+        "him"
+      ],
+      "sizes": [
+        "58",
+        "60",
+        "62",
+        "64",
+        "66"
+      ]
+    },
+    {
+      "category": "colliers",
+      "slug": "pendentif-plaque",
+      "name": "Pendentif plaque à graver",
+      "nameTn": "بندنتيف يتنقش",
+      "nameEn": "Engravable tag pendant",
+      "description": "Une plaque brossée à graver d’un nom ou d’une date. Écrivez-nous le texte dans la note.",
+      "descriptionTn": "بلاكة تنقش فيها اسم ولا تاريخ. اكتبلنا النص في الملاحظة.",
+      "descriptionEn": "A brushed tag to engrave with a name or a date. Write the text in the order note.",
+      "price": 159,
+      "compareAtPrice": null,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 9,
+      "featured": true,
+      "tags": [
+        "him",
+        "initials"
+      ],
+      "sizes": []
+    },
+    {
+      "category": "packs",
+      "slug": "pack-duo-couple",
+      "name": "Pack Duo couple",
+      "nameTn": "باك ديو للكوبل",
+      "nameEn": "Couple duo pack",
+      "description": "Deux anneaux assortis, un fin et un large, dans un même écrin. Indiquez les deux tailles dans la note.",
+      "descriptionTn": "زوز خواتم متماشين، رقيق وعريض، في علبة وحدة. اكتب القياسات في الملاحظة.",
+      "descriptionEn": "Two matching bands, one slim and one wide, in a single box. Tell us both sizes in the order note.",
+      "price": 199,
+      "compareAtPrice": 248,
+      "metal": "Argent 925",
+      "gemstone": "None",
+      "stock": 6,
+      "featured": true,
+      "tags": [
+        "new",
+        "him"
+      ],
+      "sizes": []
+    }
+  ]
+}

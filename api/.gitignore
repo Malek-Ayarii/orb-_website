@@ -1,0 +1,4 @@
+target/
+data/
+uploads/
+config/application.properties
