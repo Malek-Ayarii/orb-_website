@@ -25,7 +25,7 @@ export default function Wishlist() {
   const shown = slugs.flatMap((slug) => products[slug] ?? []);
   return (
     <div className="wrap page">
-      <title>{`${t.home.fav} | Orbé`}</title>
+      <title>{`${t.home.fav} | Orbelle`}</title>
       <div className="page-head"><h1>{t.home.fav}</h1></div>
       {shown.length > 0 && <ul className="grid">{shown.map((p) => <ProductCard key={p.id} product={p} />)}</ul>}
       {loaded && shown.length === 0 && (

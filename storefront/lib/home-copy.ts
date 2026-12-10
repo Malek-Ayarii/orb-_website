@@ -17,7 +17,7 @@ export const home = {
     guideEyebrow: "Guide cadeaux", guideTitle: "Un bijou qui dit tout", guideBody: "Pour une naissance, un oui, ou juste parce que. Trouvez la pièce qui lui ressemble, on s’occupe de l’écrin.", explore: "Explorer le guide",
     mwTitle: "Les plus désirés", mwIntro: "Les pièces qu’on nous demande le plus, à porter seules ou à superposer.", mw: ["Cœurs", "Créoles", "Superposition", "Initiales"],
     services: [["Paiement à la livraison", "Vous payez à la réception, partout en Tunisie."], ["Conseil sur WhatsApp", "Une question sur une taille ou un cadeau ? On répond."], ["Garantie {x} mois", "Chaque pièce est vérifiée avant l’envoi."], ["Entretien et gravure", "Nettoyage, polissage et gravure à l’atelier."]],
-    nlTitle: "Le Cercle Orbé", nlSub: "Nouvelles pièces et offres privées, avant tout le monde.", nlLabel: "Adresse e-mail", nlBtn: "Rejoindre",
+    nlTitle: "Le Cercle Orbelle", nlSub: "Nouvelles pièces et offres privées, avant tout le monde.", nlLabel: "Adresse e-mail", nlBtn: "Rejoindre",
     foot: [["Service client", ["Suivre ma commande", "Livraison", "Retours et échanges", "Guide des tailles", "Contact"]], ["À propos", ["Notre histoire", "L’atelier", "Entretien de l’argent", "Journal"]], ["Paiement", ["Paiement à la livraison", "Confirmation WhatsApp", "Écrin et carte offerts"]]],
     follow: "Suivez-nous", legal: ["Confidentialité", "Conditions d’utilisation", "Accessibilité", "Plan du site"], top: "Haut de page"
   },
@@ -38,7 +38,7 @@ export const home = {
     guideEyebrow: "Gift guide", guideTitle: "A gift that says it all", guideBody: "For a birth, a yes, or just because. Find the piece that feels like them; we take care of the box.", explore: "Explore the guide",
     mwTitle: "Most wanted", mwIntro: "The pieces we’re asked for most, worn alone or layered.", mw: ["Hearts", "Hoops", "Layering", "Initials"],
     services: [["Pay on delivery", "Pay when your order arrives, anywhere in Tunisia."], ["Advice on WhatsApp", "Unsure about a size or a gift? Just ask."], ["{x}-month warranty", "Every piece is checked before it ships."], ["Care and engraving", "Cleaning, polishing and engraving at the studio."]],
-    nlTitle: "The Orbé Circle", nlSub: "New pieces and private offers, before anyone else.", nlLabel: "Email address", nlBtn: "Join",
+    nlTitle: "The Orbelle Circle", nlSub: "New pieces and private offers, before anyone else.", nlLabel: "Email address", nlBtn: "Join",
     foot: [["Customer care", ["Track my order", "Delivery", "Returns and exchanges", "Size guide", "Contact"]], ["About", ["Our story", "The studio", "Silver care", "Journal"]], ["Payment", ["Pay on delivery", "WhatsApp confirmation", "Free box and card"]]],
     follow: "Follow us", legal: ["Privacy", "Terms of use", "Accessibility", "Sitemap"], top: "Back to top"
   },
@@ -59,7 +59,7 @@ export const home = {
     guideEyebrow: "دليل الهدايا", guideTitle: "بيجو يقول كل شي", guideBody: "لولادة، لخطوبة، ولا هكاكة برك. لقى البيجو اللي يشبهلها، والعلبة علينا.", explore: "اكتشف الدليل",
     mwTitle: "الأكثر طلب", mwIntro: "القطع اللي يطلبوها علينا برشا، تلبسها وحدها ولا فوق بعضها.", mw: ["قلوب", "دواير", "تركيب", "حروف"],
     services: [["خلّص كي توصلك", "تخلّص وقت تستلم، في أي بلاصة في تونس."], ["نصيحة على الواتساب", "محتار في القياس ولا في الهدية؟ ابعثلنا."], ["ضمان {x} شهر", "كل قطعة نثبّتو فيها قبل ما تخرج."], ["تنظيف ونقش", "تنظيف، تلميع ونقش في الأتيليه."]],
-    nlTitle: "دايرة Orbé", nlSub: "القطع الجديدة والعروض الخاصة، قبل الناس الكل.", nlLabel: "الإيميل", nlBtn: "اشترك",
+    nlTitle: "دايرة Orbelle", nlSub: "القطع الجديدة والعروض الخاصة، قبل الناس الكل.", nlLabel: "الإيميل", nlBtn: "اشترك",
     foot: [["خدمة الحرفاء", ["تبّع الكوموند", "التوصيل", "الترجيع والتبديل", "دليل القياسات", "اتصل بينا"]], ["علينا", ["حكايتنا", "الأتيليه", "كيفاش تنظّف الفضة", "المدوّنة"]], ["الخلاص", ["خلاص عند التوصيل", "تأكيد بالواتساب", "علبة وكارت بلاش"]]],
     follow: "تبّعنا", legal: ["الخصوصية", "شروط الاستعمال", "إمكانية الوصول", "خريطة الموقع"], top: "اطلع لفوق"
   }

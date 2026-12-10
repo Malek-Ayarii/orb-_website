@@ -9,7 +9,7 @@ export const toLang = (value: string | undefined): Lang => LANGS.find((l) => l =
 
 const fr = {
   skip: "Aller au contenu", menu: "Menu", allJewelry: "Tous les bijoux",
-  metaTitle: "Orbé, joaillerie à Tunis", metaDescription: "Bijoux en argent 925 façonnés à la main en Tunisie. Livraison partout en Tunisie, paiement à la livraison.",
+  metaTitle: "Orbelle, joaillerie à Tunis", metaDescription: "Bijoux en argent 925 façonnés à la main en Tunisie. Livraison partout en Tunisie, paiement à la livraison.",
   day: "j", soldOut: "Épuisé", added: "Ajouté", chooseSize: "Choisir la taille", now: "Maintenant", was: "avant",
   save: "Ajouter aux favoris : ", pieces: "pièces", piece: "pièce", sortBy: "Trier par",
   sorts: { featured: "Sélection", newest: "Nouveautés", "price-asc": "Prix croissant", "price-desc": "Prix décroissant" },
@@ -39,7 +39,7 @@ type Copy = typeof fr;
 
 const en: Copy = {
   skip: "Skip to content", menu: "Menu", allJewelry: "All jewelry",
-  metaTitle: "Orbé, jewelry in Tunis", metaDescription: "Sterling silver jewelry handcrafted in Tunisia. Delivery across Tunisia, pay on delivery.",
+  metaTitle: "Orbelle, jewelry in Tunis", metaDescription: "Sterling silver jewelry handcrafted in Tunisia. Delivery across Tunisia, pay on delivery.",
   day: "d", soldOut: "Sold out", added: "Added", chooseSize: "Choose a size", now: "Now", was: "was",
   save: "Add to wishlist: ", pieces: "pieces", piece: "piece", sortBy: "Sort by",
   sorts: { featured: "Featured", newest: "Newest", "price-asc": "Price, low to high", "price-desc": "Price, high to low" },
@@ -67,7 +67,7 @@ const en: Copy = {
 
 const tn: Copy = {
   skip: "امشي للمحتوى", menu: "القائمة", allJewelry: "البيجوات الكل",
-  metaTitle: "Orbé، بيجوات في تونس", metaDescription: "بيجوات فضة 925 مخدومة باليد في تونس. توصيل لكل تونس، وتخلّص كي توصلك.",
+  metaTitle: "Orbelle، بيجوات في تونس", metaDescription: "بيجوات فضة 925 مخدومة باليد في تونس. توصيل لكل تونس، وتخلّص كي توصلك.",
   day: "يوم", soldOut: "وفى", added: "تزاد", chooseSize: "اختار القياس", now: "توّة", was: "قبل",
   save: "زيد للمفضّلة: ", pieces: "قطع", piece: "قطعة", sortBy: "رتّب حسب",
   sorts: { featured: "اختيارنا", newest: "الجديد", "price-asc": "السوم من الأرخص", "price-desc": "السوم من الأغلى" },

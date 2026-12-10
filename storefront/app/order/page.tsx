@@ -15,7 +15,7 @@ export default function OrderPlaced() {
   const order: (Order & { names?: Record<number, string> }) | null = stored ? JSON.parse(stored) : null;
   return (
     <div className="wrap page prose">
-      <title>{`${t.yourOrder} | Orbé`}</title>
+      <title>{`${t.yourOrder} | Orbelle`}</title>
       {order ? (
         <>
           <h1>{t.thanks}</h1>

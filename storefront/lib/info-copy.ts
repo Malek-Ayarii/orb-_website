@@ -25,9 +25,9 @@ export const INFO: Record<string, Record<Lang, Page>> = {
     tn: { title: "اتصل بينا", body: ["عندك سؤال على قياس، نقش ولا هدية؟ أسهل حاجة الواتساب.", "كان كومنديت، حضّر نومرو الكوموند."] },
   },
   histoire: {
-    fr: { title: "Notre histoire", body: ["Orbé est une maison de bijoux en argent, à Tunis.", "Chaque pièce est façonnée à la main par un maître bijoutier en Tunisie. Nous dessinons peu de modèles, pensés pour être portés chaque jour et offerts pour longtemps."] },
-    en: { title: "Our story", body: ["Orbé is a house of silver jewelry in Tunis.", "Every piece is shaped by hand by a master jeweler in Tunisia. We design few models, meant to be worn every day and given for a long time."] },
-    tn: { title: "حكايتنا", body: ["Orbé دار بيجوات فضة في تونس.", "كل قطعة مخدومة باليد عند معلّم صايغي في تونس. نخدمو موديلات قليلة، باش تلبسها كل نهار وتهديها للعمر."] },
+    fr: { title: "Notre histoire", body: ["Orbelle est une maison de bijoux en argent, à Tunis.", "Chaque pièce est façonnée à la main par un maître bijoutier en Tunisie. Nous dessinons peu de modèles, pensés pour être portés chaque jour et offerts pour longtemps."] },
+    en: { title: "Our story", body: ["Orbelle is a house of silver jewelry in Tunis.", "Every piece is shaped by hand by a master jeweler in Tunisia. We design few models, meant to be worn every day and given for a long time."] },
+    tn: { title: "حكايتنا", body: ["Orbelle دار بيجوات فضة في تونس.", "كل قطعة مخدومة باليد عند معلّم صايغي في تونس. نخدمو موديلات قليلة، باش تلبسها كل نهار وتهديها للعمر."] },
   },
   atelier: {
     fr: { title: "L’atelier", body: ["Nettoyage, polissage, gravure : l’atelier prend soin de vos pièces après l’achat aussi.", "## Garantie {months} mois", "Chaque pièce est vérifiée avant l’envoi et garantie {months} mois.", "## Prendre rendez-vous", "Écrivez-nous le jour qui vous convient et ce que vous souhaitez faire. Nous confirmons l’heure et l’adresse."] },
@@ -40,9 +40,9 @@ export const INFO: Record<string, Record<Lang, Page>> = {
     tn: { title: "كيفاش تنظّف الفضة", body: ["الفضة حيّة: تسمار شوية مع الهواء، وترجع تلمع بالساهل.", "## كل نهار", "البس البيجو بعد البارفان والكريم. ونحّيه قبل البحر والبيسين والتنظيف.", "## باش تنظّفها", "ماء دافي، قطرة صابون خفيف وشيتة رطبة. اشلل ونشّف بقماشة رطبة.", "## باش تخبّيها", "في علبتها ولا بوشات مسكّرة، كل قطعة وحدها."] },
   },
   journal: {
-    fr: { title: "Journal", body: ["Les premières histoires de l’atelier arrivent bientôt.", "Rejoignez le Cercle Orbé, en bas de la page d’accueil, pour les lire en premier."] },
-    en: { title: "Journal", body: ["The first stories from the studio are coming soon.", "Join the Orbé Circle, at the bottom of the home page, to read them first."] },
-    tn: { title: "المدوّنة", body: ["أول حكايات الأتيليه جايين قريب.", "ادخل لدايرة Orbé، في آخر الصفحة الرئيسية، باش تقراهم قبل الناس الكل."] },
+    fr: { title: "Journal", body: ["Les premières histoires de l’atelier arrivent bientôt.", "Rejoignez le Cercle Orbelle, en bas de la page d’accueil, pour les lire en premier."] },
+    en: { title: "Journal", body: ["The first stories from the studio are coming soon.", "Join the Orbelle Circle, at the bottom of the home page, to read them first."] },
+    tn: { title: "المدوّنة", body: ["أول حكايات الأتيليه جايين قريب.", "ادخل لدايرة Orbelle، في آخر الصفحة الرئيسية، باش تقراهم قبل الناس الكل."] },
   },
   confidentialite: {
     fr: { title: "Confidentialité", body: ["## Ce que nous gardons", "Quand vous commandez : votre nom, téléphone, adresse, e-mail si vous le donnez, et votre note. Quand vous rejoignez le Cercle : votre e-mail et votre langue.", "## Pourquoi", "Pour préparer et livrer votre commande, et pour vous écrire si vous l’avez demandé.", "## Sur votre appareil", "Votre panier, vos favoris et votre langue sont enregistrés dans votre navigateur. Le site n’utilise pas de cookies publicitaires.", "## Vos données", "Écrivez-nous pour les consulter, les corriger ou les supprimer."] },

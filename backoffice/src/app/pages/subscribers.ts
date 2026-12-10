@@ -6,7 +6,7 @@ import { Api, Subscriber, explain } from '../api';
   imports: [DatePipe],
   template: `
     <h1>Subscribers</h1>
-    <p>People who joined Le Cercle Orbé from the store. The store doesn't send emails itself.</p>
+    <p>People who joined Le Cercle Orbelle from the store. The store doesn't send emails itself.</p>
     <p role="alert" class="error">{{ error() }}</p>
     @if (list(); as all) {
       @if (all.length) {

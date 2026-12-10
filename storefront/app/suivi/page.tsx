@@ -22,7 +22,7 @@ export default function Track() {
 
   return (
     <div className="wrap page prose">
-      <title>{`${t.track} | Orbé`}</title>
+      <title>{`${t.track} | Orbelle`}</title>
       <h1>{t.track}</h1>
       <p>{t.trackIntro}</p>
       <form onSubmit={look} className="track-form">
