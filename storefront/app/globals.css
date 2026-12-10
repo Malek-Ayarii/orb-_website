@@ -1,4 +1,4 @@
-/* Values come from the Orbé design: 1320px column, ivory ground, near-black ink, terracotta accent. */
+/* Values come from the Orbelle design: 1320px column, ivory ground, near-black ink, terracotta accent. */
 :root {
   --ink: #16151a; --ivory: #f8f5f0; --white: #fff; --terracotta: #8e4e43; --blush: #ede3da;
   --line: #e4ddd3; --line-strong: #d8d0c5; --field: #8d857b; --body: #4a464e; --muted: #5e5a62; --error: #a3261a;
@@ -75,10 +75,9 @@ a:hover .photo img, a.photo:hover img { transform: scale(1.035); }
 .search svg { flex: none; }
 .search input { width: 100%; min-width: 0; border: 0; outline: none; background: none; font-size: 14px; color: var(--ink); }
 .search input::placeholder { color: var(--muted); opacity: 1; }
-.logo { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.logo-name, .footer-logo { font-family: var(--font-cormorant), serif; letter-spacing: 0.18em; }
-.logo-name { font-size: 46px; font-weight: 500; line-height: 1; margin-right: -0.18em; }
-.logo-sub { font: 10px/1.5 var(--font-jost), sans-serif; letter-spacing: 0.32em; margin-right: -0.32em; color: var(--muted); }
+.logo { display: block; }
+.logo img, .footer-logo { width: auto; max-width: none; }
+.logo img { height: 64px; }
 .header-icons { display: flex; justify-content: flex-end; gap: 6px; }
 .header-icons a { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
 .count { position: absolute; top: 4px; inset-inline-end: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--terracotta); color: var(--white); font: 500 11px/17px var(--font-jost), sans-serif; text-align: center; }
@@ -206,7 +205,7 @@ a:hover .photo img, a.photo:hover img { transform: scale(1.035); }
 .footer-end::before { content: ""; position: absolute; inset: 0 32px auto; height: 1px; background: #2f2d35; }
 .footer-end > div { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .footer-end > a { color: var(--ivory); }
-.footer-logo { font-size: 26px; color: var(--ivory); }
+.footer-logo { height: 36px; }
 
 /* Pages beyond the home page */
 .page { padding-block: 40px 88px; }
@@ -307,8 +306,7 @@ a:hover .photo img, a.photo:hover img { transform: scale(1.035); }
   .utility-links a:not(.utility-wa) { display: none; }
   .utility .wrap { flex-wrap: nowrap; gap: 12px; }
   .header { grid-template-columns: auto minmax(0, 1fr); padding-block: 16px 12px; }
-  .logo-name { font-size: 36px; }
-  .logo-sub { font-size: 8px; }
+  .logo img { height: 40px; }
   .search { order: 3; grid-column: 1 / -1; max-width: none; }
   .search input { font-size: 16px; }
   .nav .wrap { flex-wrap: nowrap; justify-content: flex-start; gap: 24px; overflow-x: auto; scrollbar-width: none; }

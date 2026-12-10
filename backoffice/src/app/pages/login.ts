@@ -9,7 +9,7 @@ import { Auth } from '../auth';
   template: `
     <main class="login">
       <form (ngSubmit)="submit()">
-        <p class="logo">ORBÉ</p>
+        <p class="logo"><img src="orbelle-vertical.svg" alt="Orbelle" width="1317" height="1018" /></p>
         <h1>Back office</h1>
         <label>Email <input type="email" name="email" autocomplete="username" required [(ngModel)]="email" /></label>
         <label>Password <input type="password" name="password" autocomplete="current-password" required [(ngModel)]="password" /></label>

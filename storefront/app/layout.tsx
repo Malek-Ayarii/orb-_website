@@ -20,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getLang();
-  return { title: { default: t.metaTitle, template: "%s | Orbé" }, description: t.metaDescription };
+  return { title: { default: t.metaTitle, template: "%s | Orbelle" }, description: t.metaDescription };
 }
 
 const FOOTER_LINKS = [
@@ -84,7 +84,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </div>
             </div>
             <div className="wrap footer-end">
-              <span className="footer-logo">ORBÉ</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="footer-logo" src="/logo/orbelle-text-only-white.svg" alt="Orbelle" width={1317} height={317} />
               <div>{h.legal.map((label, i) => <Link key={label} href={LEGAL_LINKS[i]}>{label}</Link>)}</div>
               <a href="#top">{h.top} ↑</a>
             </div>

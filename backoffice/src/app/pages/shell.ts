@@ -7,7 +7,7 @@ import { Auth } from '../auth';
   template: `
     <div class="shell">
       <header>
-        <a routerLink="/" class="logo" aria-label="Orbé back office, overview">ORBÉ</a>
+        <a routerLink="/" class="logo"><img src="orbelle-horizontal-white.svg" alt="Orbelle back office, overview" width="2342" height="577" /></a>
         <nav aria-label="Back office">
           <a routerLink="/" routerLinkActive="on" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Overview</a>
           <a routerLink="/orders" routerLinkActive="on" ariaCurrentWhenActive="page">Orders</a>

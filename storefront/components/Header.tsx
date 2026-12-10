@@ -19,9 +19,9 @@ export function Header() {
           <Icon name="search" size={18} />
           <input type="search" name="q" aria-label={t.home.search} placeholder={t.home.search} required />
         </Form>
-        <Link href="/" className="logo" aria-label="Orbé">
-          <span className="logo-name">ORBÉ</span>
-          <span className="logo-sub">JOAILLERIE · TUNIS</span>
+        <Link href="/" className="logo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo/orbelle-horizontal.svg" alt="Orbelle" width={2342} height={577} />
         </Link>
         <div className="header-icons">
           <Link href="/suivi" aria-label={t.track}><Icon name="account" /></Link>
