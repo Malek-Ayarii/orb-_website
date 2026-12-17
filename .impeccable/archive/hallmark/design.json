@@ -1,0 +1,430 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T16:19:56.814Z",
+  "title": "Design System: Orbelle",
+  "extensions": {
+    "colorMeta": {
+      "counter-paper": {
+        "role": "neutral",
+        "displayName": "Counter Paper",
+        "canonical": "oklch(91.1% 0.019 86.1)",
+        "tonalRamp": [
+          "oklch(15% 0.004 86.1)",
+          "oklch(26% 0.011 86.1)",
+          "oklch(37% 0.018 86.1)",
+          "oklch(48% 0.019 86.1)",
+          "oklch(60% 0.019 86.1)",
+          "oklch(72% 0.018 86.1)",
+          "oklch(84% 0.010 86.1)",
+          "oklch(95% 0.003 86.1)"
+        ]
+      },
+      "ticket-paper": {
+        "role": "neutral",
+        "displayName": "Ticket Paper",
+        "canonical": "oklch(94.7% 0.014 84.6)",
+        "tonalRamp": [
+          "oklch(15% 0.003 84.6)",
+          "oklch(26% 0.008 84.6)",
+          "oklch(37% 0.014 84.6)",
+          "oklch(48% 0.014 84.6)",
+          "oklch(60% 0.014 84.6)",
+          "oklch(72% 0.013 84.6)",
+          "oklch(84% 0.007 84.6)",
+          "oklch(95% 0.002 84.6)"
+        ]
+      },
+      "stub-paper": {
+        "role": "neutral",
+        "displayName": "Stub Paper",
+        "canonical": "oklch(92.1% 0.020 84.6)",
+        "tonalRamp": [
+          "oklch(15% 0.005 84.6)",
+          "oklch(26% 0.012 84.6)",
+          "oklch(37% 0.019 84.6)",
+          "oklch(48% 0.020 84.6)",
+          "oklch(60% 0.020 84.6)",
+          "oklch(72% 0.019 84.6)",
+          "oklch(84% 0.011 84.6)",
+          "oklch(95% 0.003 84.6)"
+        ]
+      },
+      "carbon-blue": {
+        "role": "secondary",
+        "displayName": "Carbon Blue",
+        "canonical": "oklch(29.1% 0.061 266.0)",
+        "tonalRamp": [
+          "oklch(15% 0.014 266)",
+          "oklch(26% 0.037 266)",
+          "oklch(37% 0.059 266)",
+          "oklch(48% 0.061 266)",
+          "oklch(60% 0.061 266)",
+          "oklch(72% 0.057 266)",
+          "oklch(84% 0.033 266)",
+          "oklch(95% 0.010 266)"
+        ]
+      },
+      "carbon-deep": {
+        "role": "secondary",
+        "displayName": "Carbon Deep",
+        "canonical": "oklch(24.9% 0.052 266.8)",
+        "tonalRamp": [
+          "oklch(15% 0.012 266.8)",
+          "oklch(26% 0.031 266.8)",
+          "oklch(37% 0.050 266.8)",
+          "oklch(48% 0.052 266.8)",
+          "oklch(60% 0.052 266.8)",
+          "oklch(72% 0.049 266.8)",
+          "oklch(84% 0.028 266.8)",
+          "oklch(95% 0.009 266.8)"
+        ]
+      },
+      "carbon-copy-text": {
+        "role": "secondary",
+        "displayName": "Carbon Copy Text",
+        "canonical": "oklch(87.6% 0.023 266.9)",
+        "tonalRamp": [
+          "oklch(15% 0.005 266.9)",
+          "oklch(26% 0.014 266.9)",
+          "oklch(37% 0.022 266.9)",
+          "oklch(48% 0.023 266.9)",
+          "oklch(60% 0.023 266.9)",
+          "oklch(72% 0.021 266.9)",
+          "oklch(84% 0.012 266.9)",
+          "oklch(95% 0.004 266.9)"
+        ]
+      },
+      "stamp-violet": {
+        "role": "primary",
+        "displayName": "Stamp Violet",
+        "canonical": "oklch(46.9% 0.152 301.7)",
+        "tonalRamp": [
+          "oklch(15% 0.035 301.7)",
+          "oklch(26% 0.091 301.7)",
+          "oklch(37% 0.147 301.7)",
+          "oklch(48% 0.152 301.7)",
+          "oklch(60% 0.152 301.7)",
+          "oklch(72% 0.142 301.7)",
+          "oklch(84% 0.081 301.7)",
+          "oklch(95% 0.025 301.7)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(19.1% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(37% 0.000 0)",
+          "oklch(48% 0.000 0)",
+          "oklch(60% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "body-ink": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "oklch(33.5% 0.012 78.2)",
+        "tonalRamp": [
+          "oklch(15% 0.003 78.2)",
+          "oklch(26% 0.007 78.2)",
+          "oklch(37% 0.012 78.2)",
+          "oklch(48% 0.012 78.2)",
+          "oklch(60% 0.012 78.2)",
+          "oklch(72% 0.011 78.2)",
+          "oklch(84% 0.006 78.2)",
+          "oklch(95% 0.002 78.2)"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "oklch(46.0% 0.016 78.2)",
+        "tonalRamp": [
+          "oklch(15% 0.004 78.2)",
+          "oklch(26% 0.010 78.2)",
+          "oklch(37% 0.015 78.2)",
+          "oklch(48% 0.016 78.2)",
+          "oklch(60% 0.016 78.2)",
+          "oklch(72% 0.015 78.2)",
+          "oklch(84% 0.009 78.2)",
+          "oklch(95% 0.003 78.2)"
+        ]
+      },
+      "field-line": {
+        "role": "neutral",
+        "displayName": "Field Line",
+        "canonical": "oklch(55.8% 0.021 83.0)",
+        "tonalRamp": [
+          "oklch(15% 0.005 83)",
+          "oklch(26% 0.013 83)",
+          "oklch(37% 0.020 83)",
+          "oklch(48% 0.021 83)",
+          "oklch(60% 0.021 83)",
+          "oklch(72% 0.020 83)",
+          "oklch(84% 0.011 83)",
+          "oklch(95% 0.004 83)"
+        ]
+      },
+      "form-rule": {
+        "role": "neutral",
+        "displayName": "Form Rule",
+        "canonical": "rgb(29 42 74 / 0.24)",
+        "tonalRamp": [
+          "oklch(15% 0.014 266)",
+          "oklch(26% 0.037 266)",
+          "oklch(37% 0.059 266)",
+          "oklch(48% 0.061 266)",
+          "oklch(60% 0.061 266)",
+          "oklch(72% 0.057 266)",
+          "oklch(84% 0.033 266)",
+          "oklch(95% 0.010 266)"
+        ]
+      },
+      "error-red": {
+        "role": "error",
+        "displayName": "Error Red",
+        "canonical": "oklch(47.1% 0.163 29.9)",
+        "tonalRamp": [
+          "oklch(15% 0.038 29.9)",
+          "oklch(26% 0.098 29.9)",
+          "oklch(37% 0.158 29.9)",
+          "oklch(48% 0.163 29.9)",
+          "oklch(60% 0.163 29.9)",
+          "oklch(72% 0.152 29.9)",
+          "oklch(84% 0.087 29.9)",
+          "oklch(95% 0.027 29.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The featured piece's name on the counter ticket; product and page titles use smaller clamps of the same voice."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, the gift ticket, the coupon and the terms band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Piece names on stubs and bag lines; panel titles at 28-30px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface text printed on the form."
+      },
+      "body-long": {
+        "displayName": "Body Long",
+        "purpose": "Product descriptions, info pages and the coupon; 52ch on product pages."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav items, footer column titles, and a field name beside its value. Uppercase only in Latin script."
+      },
+      "number": {
+        "displayName": "Ticket Number",
+        "purpose": "The printed ticket number on every ticket and stub."
+      },
+      "hand": {
+        "displayName": "Ballpoint Hand",
+        "purpose": "Prices, order numbers and step figures only, in carbon blue."
+      },
+      "display-arabic": {
+        "displayName": "Display (Tunisian)",
+        "purpose": "Headings in Arabic script; replaces Bodoni when the page is Tunisian."
+      },
+      "hand-arabic": {
+        "displayName": "Hand (Tunisian)",
+        "purpose": "Handwritten figures in Arabic script; replaces Kalam when the page is Tunisian."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ticket-lift",
+        "value": "0 1px 1px rgb(29 42 74 / 0.08), 0 18px 36px -24px rgb(29 42 74 / 0.45)",
+        "purpose": "Counter, product, gift and receipt tickets lifting off the counter."
+      },
+      {
+        "name": "stub-lift",
+        "value": "0 1px 1px rgb(29 42 74 / 0.08), 0 14px 28px -22px rgb(29 42 74 / 0.5)",
+        "purpose": "Product stubs in grids."
+      },
+      {
+        "name": "receipt-lift",
+        "value": "0 1px 1px rgb(29 42 74 / 0.08), 0 18px 36px -26px rgb(29 42 74 / 0.45)",
+        "purpose": "Bag lines, order summary and checkout field panels."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for the stamp press and the nav underline."
+      },
+      {
+        "name": "stamp-press",
+        "value": "press 340ms cubic-bezier(0.16, 1, 0.3, 1) both; from rotate(-4deg) scale(1.35) opacity 0 to rotate(-11deg) scale(1) opacity 0.9",
+        "purpose": "The one authored motion: the stamp lands once per action (added to bag, joined, order placed, status changed). Off under prefers-reduced-motion."
+      },
+      {
+        "name": "state",
+        "value": "background-color, border-color, color 0.2s-0.25s",
+        "purpose": "Button, tab and size state changes."
+      },
+      {
+        "name": "nav-underline",
+        "value": "transform scaleX 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The nav hover and current underline drawing from the center."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "tablet",
+        "value": "1100px"
+      },
+      {
+        "name": "wide",
+        "value": "1360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The printed ink button for the main action on a ticket (add to bag, order, track).",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Ajouter au sac</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 30px; border: 1px solid var(--ink); border-radius: 0; font: 500 14px/1.2 var(--text); text-transform: uppercase; letter-spacing: 0.08em; transition: background-color 0.25s, border-color 0.25s, color 0.25s; cursor: pointer; } .ds-btn-primary { background: var(--ink); color: var(--paper); } .ds-btn-primary:hover { background: var(--carbon); border-color: var(--carbon); } .ds-btn-primary:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; } .ds-btn-primary:disabled { background: transparent; border-color: var(--field); color: var(--muted); cursor: not-allowed; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Outlined ink button for secondary actions; fills with ink on hover.",
+      "html": "<button class=\"ds-btn ds-btn-quiet\">Voir toute la sélection</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 30px; border: 1px solid var(--ink); border-radius: 0; font: 500 14px/1.2 var(--text); text-transform: uppercase; letter-spacing: 0.08em; transition: background-color 0.25s, border-color 0.25s, color 0.25s; cursor: pointer; } .ds-btn-quiet { background: transparent; color: var(--ink); } .ds-btn-quiet:hover { background: var(--ink); color: var(--paper); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ruled Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "A form line: visible label, underline only, violet underline on focus.",
+      "html": "<label class=\"ds-field\">Téléphone<input type=\"tel\" placeholder=\"20 123 456\"></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font: 500 14px var(--text); color: var(--ink); background: var(--paper); padding: 20px; } .ds-field input { min-height: 50px; padding: 10px 2px; border: 0; border-bottom: 1px solid var(--field); border-radius: 0; background: transparent; font: 400 17px var(--text); color: var(--ink); caret-color: var(--carbon); } .ds-field input:focus-visible { outline: none; border-color: var(--violet); box-shadow: 0 1px 0 var(--violet); } .ds-field input[aria-invalid=\"true\"] { border-color: var(--error); }"
+    },
+    {
+      "name": "Masthead Nav",
+      "kind": "nav",
+      "refersTo": "nav-item-current",
+      "description": "Uppercase printed nav over the carbon rule; ink underline on hover, violet underline on the current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Bagues</a><a href=\"#\" aria-current=\"page\">Colliers</a><a href=\"#\">Boucles</a><a href=\"#\">Packs</a><a href=\"#\">Cadeaux</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 28px; padding: 8px 20px; background: var(--counter); border-bottom: 2px solid var(--carbon); } .ds-nav a { position: relative; padding: 10px 0; font: 500 14px var(--text); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); text-decoration: none; } .ds-nav a::after { content: \"\"; position: absolute; inset: auto 0 4px; height: 2px; background: var(--ink); transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover::after, .ds-nav a[aria-current=\"page\"]::after { transform: scaleX(1); } .ds-nav a[aria-current=\"page\"]::after { background: var(--violet); } .ds-nav a:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "chip",
+      "refersTo": "tab-active",
+      "description": "Square cells in an ink frame; the pressed cell fills with ink. Also the pattern for sizes and the language switch.",
+      "html": "<div class=\"ds-tabs\"><button aria-pressed=\"true\">Tout</button><button aria-pressed=\"false\">Bagues</button><button aria-pressed=\"false\">Colliers</button></div>",
+      "css": ".ds-tabs { display: inline-flex; border: 1px solid var(--ink); } .ds-tabs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 0; background: none; font: 500 14px var(--text); color: var(--ink); cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-tabs button + button { border-inline-start: 1px solid var(--ink); } .ds-tabs button[aria-pressed=\"true\"] { background: var(--ink); color: var(--paper); } .ds-tabs button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }"
+    },
+    {
+      "name": "Product Stub",
+      "kind": "card",
+      "refersTo": "product-stub",
+      "description": "One piece per ticket: photo, perforation with punched notches, ticket number, Bodoni name, handwritten price, small action.",
+      "html": "<div class=\"ds-stage\"><article class=\"ds-stub\"><div class=\"ds-stub-img\"><span class=\"ds-badge\">Nouveau</span></div><div class=\"ds-stub-body\"><span class=\"ds-number\">Ticket N° 0042</span><a href=\"#\" class=\"ds-stub-name\">Bague Lune</a><span class=\"ds-hand\">89 DT</span><button class=\"ds-stub-add\">Ajouter</button></div></article></div>",
+      "css": ".ds-stage { background: var(--counter); padding: 24px; } .ds-stub { width: 260px; background: var(--paper); box-shadow: 0 1px 1px rgb(29 42 74 / 0.08), 0 14px 28px -22px rgb(29 42 74 / 0.5); } .ds-stub-img { position: relative; aspect-ratio: 4 / 5; background: var(--stub); } .ds-badge { position: absolute; top: 12px; inset-inline-start: 12px; padding: 3px 10px; background: var(--paper); border: 1px solid var(--ink); font: 500 12px var(--text); color: var(--ink); } .ds-stub-body { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 18px; border-top: 2px dashed var(--rule); } .ds-stub-body::before, .ds-stub-body::after { content: \"\"; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--counter); } .ds-stub-body::before { inset-inline-start: -12px; } .ds-stub-body::after { inset-inline-end: -12px; } .ds-number { grid-column: 1 / -1; font: 400 13px var(--text); letter-spacing: 0.04em; color: var(--muted); font-variant-numeric: tabular-nums; } .ds-stub-name { grid-column: 1 / -1; font: 500 23px/1.15 var(--display); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; } .ds-stub-name:hover { color: var(--carbon); } .ds-hand { align-self: end; font: 400 24px/1.2 var(--hand); color: var(--carbon); font-variant-numeric: tabular-nums; } .ds-stub-add { align-self: end; min-height: 40px; padding: 6px 14px; border: 1px solid var(--ink); border-radius: 0; background: transparent; font: 500 13px var(--text); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); cursor: pointer; transition: background-color 0.25s, color 0.25s; } .ds-stub-add:hover { background: var(--ink); color: var(--paper); } .ds-stub-add:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; } .ds-stub-name:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }"
+    },
+    {
+      "name": "Violet Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "The signature: a round violet ink stamp, rotated and multiplied onto paper, pressed once per action.",
+      "html": "<div class=\"ds-stamp-stage\"><svg class=\"ds-stamp\" viewBox=\"0 0 120 120\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"60\" r=\"41\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/><path id=\"ds-ring\" d=\"M60 60 m-48 0 a48 48 0 1 1 96 0 a48 48 0 1 1 -96 0\" fill=\"none\"/><text font-size=\"10.5\" font-weight=\"600\" letter-spacing=\"1.6\"><textPath href=\"#ds-ring\" textLength=\"296\" lengthAdjust=\"spacing\">ARGENT 925 · ARGENT 925 · </textPath></text><text x=\"60\" y=\"70\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\">925</text></svg></div>",
+      "css": ".ds-stamp-stage { background: var(--paper); padding: 24px; display: inline-block; } .ds-stamp { display: block; width: 120px; color: var(--violet); mix-blend-mode: multiply; transform: rotate(-11deg); opacity: 0.9; animation: ds-press 0.34s cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-stamp text { font-family: var(--text); fill: currentColor; } @keyframes ds-press { 0% { transform: rotate(-4deg) scale(1.35); opacity: 0; } 60% { opacity: 0.95; } 100% { transform: rotate(-11deg) scale(1); opacity: 0.9; } } @media (prefers-reduced-motion: reduce) { .ds-stamp { animation: none; } }"
+    },
+    {
+      "name": "Counterfoil and Terms Band",
+      "kind": "custom",
+      "refersTo": "terms-band",
+      "description": "The carbon copy: a punched tear edge over carbon blue, ticket-paper headings, dashed dividers.",
+      "html": "<section class=\"ds-terms\"><h3>Comment ça se passe</h3><ol><li><b>Livraison offerte dès 150 DT</b><span>Partout en Tunisie.</span></li><li><b>Paiement à la livraison</b><span>Après un appel ou un message WhatsApp.</span></li></ol></section>",
+      "css": ".ds-terms { background: var(--carbon); color: var(--on-carbon); padding: 0 32px 32px; font: 400 15px/1.6 var(--text); } .ds-terms::before { content: \"\"; display: block; height: 10px; margin: 0 -32px 32px; background: radial-gradient(circle at 9px 0, var(--counter) 5px, transparent 5.5px) 0 0 / 18px 10px repeat-x; } .ds-terms h3 { margin: 0 0 24px; font: 500 34px/1.04 var(--display); color: var(--paper); } .ds-terms ol { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgb(207 214 230 / 0.3); } .ds-terms li { display: grid; gap: 8px; padding: 22px 24px 4px 0; } .ds-terms li + li { padding-inline-start: 24px; border-inline-start: 1px dashed rgb(207 214 230 / 0.35); } .ds-terms b { font: 500 22px/1.25 var(--display); color: var(--paper); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Hallmark Ticket",
+    "overview": "Every Orbelle piece is handed over the way a Tunis jewelry counter does it: on a numbered paper ticket, stamped Argent 925 in violet ink, priced by hand in ballpoint, with the box, the card and the pay-on-delivery terms on the counterfoil. The storefront is a stack of those tickets on a counter. Each product gets its own ticket. The bag, checkout and confirmation are receipts. Tracking an order adds stamps to its ticket. Luxury here means restraint: few pieces, plenty of room, printed type set with care. Nothing flashes, counts down or shouts a discount.\n\nThe material is paper. The page itself is the counter (warm, slightly darker paper), and tickets sit on it with a soft lift, punched perforations and a stub-colored counterfoil. Carbon blue is the second field: the ruled lines, the masthead rule, the carbon-copy terms band and the footer. There are three voices of type: Bodoni for what the house names (pieces, headlines), Readex Pro for anything printed on the form, and a ballpoint hand for numbers written on the ticket (prices, order numbers). Violet ink appears where a stamp would land and nowhere else.\n\nThis system covers the customer storefront (`storefront/`) in French, English and Tunisian (right to left). The back office (`backoffice/`, Angular) is a separate staff tool built for operating orders. Its look is not covered here and should not borrow from this file.",
+    "keyCharacteristics": [
+      "Paper on paper: counter ground, ticket paper, stub paper, lifted by one soft shadow.",
+      "Square everything. The only circles are punched notches and the stamp.",
+      "Perforations (dashed rules with punched notches) divide a ticket into stub and body.",
+      "Three type voices: Bodoni names things, Readex prints the form, a ballpoint hand writes the figures.",
+      "Violet stamp ink is the single accent, and it carries meaning: stamped, focused, or currently here.",
+      "One authored motion: the stamp pressing onto the ticket."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Ink Rule",
+        "body": "Violet only marks a stamp, a focus ring, or the one current state on screen (where you are, which step the order is at, a piece you have saved). Badges, counts, cut-off notes, undo bars and hover states use ink or carbon. If violet shows up and nothing is stamped, focused or current, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ballpoint Rule",
+        "body": "Handwritten figures are carbon blue. Prices are never violet, red or struck through.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Bodoni names, Readex prints, the hand writes figures. The hand never sets a sentence, and Bodoni never sets interface controls.",
+        "section": "typography"
+      },
+      {
+        "name": "The Joined Script Rule",
+        "body": "In Tunisian, `--case` and `--track` drop to none and 0, headings go to Amiri 700 at line-height 1.35, and the hand becomes Aref Ruqaa. Capitals and letter spacing break Arabic joins.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "A ticket lifts once. Stubs placed inside a ticket (the gift list) lose their shadow and background and become ruled entries on that ticket. Never put a lifted card inside a lifted card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put each piece on its own ticket: ticket number, Bodoni name, handwritten price, one action.",
+      "**Do** keep violet for the stamp, focus rings and the one current state (nav item, tracking step, saved heart).",
+      "**Do** write prices and order numbers in the hand font in carbon blue with tabular figures.",
+      "**Do** divide tickets with perforations (2px dashed form-rule, 24px counter-paper notches) and list facts on ruled lines.",
+      "**Do** keep every corner square (0px); use circles only for notches, stamps and the punched tear edge.",
+      "**Do** lift paper with the ticket lift shadow only, once per sheet.",
+      "**Do** switch to Amiri and Aref Ruqaa, drop capitals and tracking, and use logical properties so Tunisian mirrors fully.",
+      "**Do** theme the browser's own parts from the palette: carbon selection, carbon caret and accent color, field-line scrollbar, violet focus outline.",
+      "**Do** honor prefers-reduced-motion by turning off all animation and transitions."
+    ],
+    "donts": [
+      "**Don't** use violet for badges, counts, cut-off notices, undo bars, prices or hover states; those take ink or carbon.",
+      "**Don't** round a container or control, and don't make pill shapes; the count badge is square.",
+      "**Don't** set a small label above a heading. Uppercase label type names a control, a footer column or a field beside its value, never a heading's introduction.",
+      "**Don't** put a lifted card inside a ticket; flatten what sits inside it into ruled entries.",
+      "**Don't** animate anything else the way the stamp presses: no entrance animations, no scroll effects. State changes stay short color or underline transitions.",
+      "**Don't** add countdowns, scrolling promo banners, struck-through prices or urgency badges.",
+      "**Don't** use the hand font for sentences, or Bodoni for controls.",
+      "**Don't** put a border and a shadow on the same surface; a paper sheet is lifted by shadow, a control is drawn by its border.",
+      "**Don't** show stand-in images as real pieces; product photos must be of the real pieces, cropped 4:5 on stub paper."
+    ]
+  }
+}

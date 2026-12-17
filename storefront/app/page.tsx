@@ -1,16 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GiftRail } from "@/components/GiftRail";
+import { HeroSlider, type Slide } from "@/components/HeroSlider";
 import { Icon, type IconName } from "@/components/Icon";
 import { Newsletter } from "@/components/Newsletter";
 import { getProducts, getSettings, isUpcoming } from "@/lib/api";
-import { fill, longDate } from "@/lib/i18n";
+import { arabicMonths, fill, longDate } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
-const PROMOS = [["packs", "promo-packs"], ["bagues", "promo-rings"], ["boucles", "promo-earrings"]];
+// Each promo becomes a slide after the hero: its photo, the colour band it fades into, and where its subject sits.
+const PROMOS = [
+  { category: "packs", photo: "promo-packs", field: "var(--terracotta)", tone: "dark", focus: "60% 50%" },
+  { category: "bagues", photo: "promo-rings", field: "var(--line)", tone: "light", focus: "55% 50%" },
+  { category: "boucles", photo: "promo-earrings", field: "#d9c9bf", tone: "light", focus: "70% 30%" },
+] as const;
 const CATEGORIES = [["bagues", "cat-rings"], ["colliers", "cat-necklaces"], ["boucles", "cat-earrings"], ["packs", "cat-packs"]];
-const WANTED = [["hearts", "mw-hearts"], ["hoops", "mw-hoops"], ["layering", "mw-layering"], ["initials", "mw-initials"]];
-const SERVICES: [IconName, string][] = [["cash", "/info/livraison"], ["chat", "/info/contact"], ["shield", "/info/atelier"], ["star", "/info/atelier"]];
+const WANTED = [["hearts", "mw-hearts"], ["hoops", "mw-hoops"], ["layering", "mw-layering"]];
+const SERVICES: [IconName, string][] = [["cash", "/info/livraison"], ["chat", ""], ["shield", "/info/atelier"], ["star", "/info/livraison"]];
 
 export default async function Home() {
   const [{ lang, t }, settings] = await Promise.all([getLang(), getSettings()]);
@@ -18,41 +24,27 @@ export default async function Home() {
   const [her, him] = await Promise.all([gifts("her"), gifts("him")]);
   const h = t.home;
   const ticker = [...h.ticker, ...h.ticker, ...h.ticker, ...h.ticker];
+  const slides: Slide[] = [
+    { title: h.heroTitle, sub: h.heroSub, image: "/photos/hero.webp", field: "#0f0f11", tone: "dark", focus: "50% 25%",
+      actions: [{ label: h.heroCta, href: "/shop" }, { label: h.heroCta2, href: "/shop?category=packs" }] },
+    ...h.promos.map(([, title, sub], i) => ({
+      title, sub, image: `/photos/${PROMOS[i].photo}.webp`, field: PROMOS[i].field, tone: PROMOS[i].tone, focus: PROMOS[i].focus,
+      actions: [{ label: h.shop, href: `/shop?category=${PROMOS[i].category}` }],
+    })),
+  ];
+  const whatsapp = settings.whatsapp ? `https://wa.me/${settings.whatsapp}` : null;
+  // Advice on WhatsApp needs a number, and a warranty of 0 months means none is promised.
+  const services = h.services
+    .map(([title, sub], i) => ({ title, sub, icon: SERVICES[i][0], href: i === 1 ? whatsapp : SERVICES[i][1] }))
+    .filter((s, i): s is typeof s & { href: string } => !!s.href && (i !== 2 || settings.warrantyMonths > 0));
 
   return (
     <>
-      <section className="wrap hero-wrap">
-        <div className="hero">
-          <div className="hero-text">
-            <span className="eyebrow">{h.heroEyebrow}</span>
-            <h1>{h.heroTitle}</h1>
-            <p>{h.heroSub}</p>
-            <div className="hero-actions">
-              <Link href="/shop" className="button button-light">{h.heroCta}</Link>
-              <Link href="/shop?category=packs" className="button button-ghost">{h.heroCta2}</Link>
-            </div>
-          </div>
-          <div className="hero-photo"><Image src="/photos/hero.webp" alt="" fill preload sizes="(max-width: 960px) 100vw, 730px" quality={75} /></div>
-        </div>
-      </section>
+      <HeroSlider slides={slides} />
 
       <div className="ticker" aria-hidden="true">
         <div className="ticker-line">{[0, 1].map((half) => <span key={half}>{ticker.map((text, i) => <span key={i}>{text}<i>✦</i></span>)}</span>)}</div>
       </div>
-
-      <section className="wrap promos">
-        {h.promos.map(([eyebrow, title, sub], i) => (
-          <Link key={title} href={`/shop?category=${PROMOS[i][0]}`} className="promo">
-            <div className="photo promo-photo"><Image src={`/photos/${PROMOS[i][1]}.webp`} alt="" fill sizes="(max-width: 700px) 100vw, 420px" /></div>
-            <div className="promo-text">
-              <span className="eyebrow">{eyebrow}</span>
-              <span className="promo-title">{title}</span>
-              <span className="promo-sub">{sub}</span>
-              <span className="text-link">{h.shop}</span>
-            </div>
-          </Link>
-        ))}
-      </section>
 
       {isUpcoming(settings.orderBefore) && (
         <section className="wrap cutoff-wrap">
@@ -96,10 +88,10 @@ export default async function Home() {
 
       <section className="wrap wanted">
         <div className="wanted-head"><h2>{h.mwTitle}</h2><p>{h.mwIntro}</p></div>
-        <div className="wanted-grid">
+        <div className="wanted-grid wanted-grid-3">
           {h.mw.map((label, i) => (
             <Link key={label} href={`/shop?tag=${WANTED[i][0]}`} className="photo">
-              <Image src={`/photos/${WANTED[i][1]}.webp`} alt="" fill sizes="(max-width: 700px) 50vw, 310px" />
+              <Image src={`/photos/${WANTED[i][1]}.webp`} alt="" fill sizes="(max-width: 700px) 100vw, 420px" />
               <span>{label}</span>
             </Link>
           ))}
@@ -108,10 +100,10 @@ export default async function Home() {
 
       <section className="services">
         <div className="wrap">
-          {h.services.map(([title, sub], i) => (
-            <Link key={title} href={SERVICES[i][1]}>
-              <span className="service-icon"><Icon name={SERVICES[i][0]} size={20} /></span>
-              <span><b>{fill(title, { x: settings.warrantyMonths })}</b><span>{sub}</span></span>
+          {services.map(({ title, sub, icon, href }) => (
+            <Link key={title} href={href}>
+              <span className="service-icon"><Icon name={icon} size={20} /></span>
+              <span><b>{fill(title, { x: lang === "ar" ? arabicMonths(settings.warrantyMonths) : settings.warrantyMonths })}</b><span>{sub}</span></span>
             </Link>
           ))}
         </div>

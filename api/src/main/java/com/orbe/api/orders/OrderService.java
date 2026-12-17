@@ -55,7 +55,7 @@ public class OrderService {
                 throw ApiException.conflict("Something in your bag is no longer available. Remove it to continue.");
             }
             String size = wanted.size() == null || wanted.size().isBlank() ? null : wanted.size();
-            if (product.getSizes().isEmpty() ? size != null : !product.getSizes().contains(size)) {
+            if (!product.acceptsSize(size)) {
                 throw ApiException.conflict("Choose an available size for " + product.getName() + ".");
             }
             if (!product.take(wanted.quantity())) {
@@ -80,6 +80,14 @@ public class OrderService {
         order.postalCode = text(in.postalCode());
         order.country = text(in.country()).isEmpty() ? "Tunisie" : text(in.country());
         order.note = text(in.note());
+        order.gift = Boolean.TRUE.equals(in.gift());
+        // Both or neither: a courier needs a name and a number to hand the parcel to someone else.
+        String recipientName = text(in.recipientName()), recipientPhone = text(in.recipientPhone());
+        if (recipientName.isEmpty() != recipientPhone.isEmpty()) {
+            throw ApiException.badRequest("Give both the name and the phone number of the person receiving the parcel.");
+        }
+        order.recipientName = recipientName.isEmpty() ? null : recipientName;
+        order.recipientPhone = recipientPhone.isEmpty() ? null : recipientPhone;
         order.delivery = settings.deliveryFor(total);
         order.total = total.add(order.delivery);
         return OrderView.of(orders.saveAndFlush(order));

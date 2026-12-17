@@ -7,7 +7,7 @@ import { Price, ProductCard } from "@/components/ProductCard";
 import { Purchase } from "@/components/Purchase";
 import { WishButton } from "@/components/WishButton";
 import { getProduct, getProducts, getSettings } from "@/lib/api";
-import { descriptionOf, fill, material, nameOf } from "@/lib/i18n";
+import { arabicMonths, descriptionOf, fill, material, money, nameOf } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,11 +20,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProductPage({ params }: Props) {
   const [{ lang, t }, product, settings] = await Promise.all([getLang(), params.then((p) => getProduct(p.slug)), getSettings()]);
   if (!product) notFound();
+  const h = t.home;
   const name = nameOf(product, lang);
   // Same category first, then the rest of the collection, so there are always four.
   const [near, all] = await Promise.all([getProducts(`category=${product.category.slug}&size=5`), getProducts("size=12")]);
   const related = [...new Map([...near.items, ...all.items].map((p) => [p.id, p])).values()].filter((p) => p.id !== product.id).slice(0, 4);
-  const promises: [IconName, string][] = [["cash", t.home.services[0][0]], ["truck", t.home.ticker[0]], ["shield", fill(t.home.services[2][0], { x: settings.warrantyMonths })], ["star", t.home.ticker[3]]];
+  // A warranty of 0 months in the back office means none is promised, so it is left out.
+  const promises: [IconName, string][] = [
+    ["cash", h.services[0][0]],
+    ["truck", h.ticker[0]],
+    ...(settings.warrantyMonths > 0 ? [["shield", fill(h.services[2][0], { x: lang === "ar" ? arabicMonths(settings.warrantyMonths) : settings.warrantyMonths })] as [IconName, string]] : []),
+    ["star", h.ticker[3]],
+  ];
 
   return (
     <div className="wrap page">
@@ -36,6 +43,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="product-info">
           <div className="product-title"><h1>{name}</h1><WishButton slug={product.slug} name={name} /></div>
           <Price product={product} />
+          {product.compareAtPrice && product.compareAtPrice > product.price && <p className="note">{fill(t.separately, { x: money(product.compareAtPrice, lang) })}</p>}
           <p className="product-text">{descriptionOf(product, lang)}</p>
           <Purchase product={product} />
           {product.stock > 0 && product.stock <= 3 && <p className="note">{fill(t.onlyLeft, { x: product.stock })}</p>}

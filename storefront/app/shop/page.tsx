@@ -9,20 +9,20 @@ import { getLang } from "@/lib/lang";
 type Search = Promise<Record<string, string | string[] | undefined>>;
 const list = (value: string | string[] | undefined) => (value === undefined ? [] : Array.isArray(value) ? value : [value]).filter(Boolean);
 const number = (value: string) => (/^\d{1,10}(\.\d+)?$/.test(value) ? value : "");
-const KEEP = ["category", "q", "sale", "tag", "gifts"] as const;
+const KEEP = ["category", "q", "tag", "gifts"] as const;
 
 async function read(searchParams: Search) {
   const params = await searchParams;
   const one = (name: string) => list(params[name])[0] ?? "";
   return {
-    category: one("category"), q: one("q"), tag: one("tag"), sale: one("sale") === "true" ? "true" : "", gifts: one("gifts") === "true" ? "true" : "", sort: one("sort") || "featured",
+    category: one("category"), q: one("q"), tag: one("tag"), gifts: one("gifts") === "true" ? "true" : "", sort: one("sort") || "featured",
     metal: list(params.metal), gemstone: list(params.gemstone), minPrice: number(one("minPrice")), maxPrice: number(one("maxPrice")),
     page: Math.min(9999, Math.max(0, (parseInt(one("page"), 10) || 1) - 1)),
   };
 }
 type Query = Awaited<ReturnType<typeof read>>;
 
-async function heading({ category, q, sale, tag, gifts }: Query) {
+async function heading({ category, q, tag, gifts }: Query) {
   const { lang, t } = await getLang();
   if (q) return { title: `${t.resultsFor} « ${q} »`, tagline: "" };
   const found = category ? (await getCategories()).find((c) => c.slug === category) : undefined;
@@ -30,7 +30,7 @@ async function heading({ category, q, sale, tag, gifts }: Query) {
   if (gifts) return { title: fill(t.home.giftsTitle, { x: (await getSettings()).giftLimit }), tagline: "" };
   const tags: Record<string, string> = t.tags;
   if (Object.hasOwn(tags, tag)) return { title: tags[tag], tagline: "" };
-  return { title: sale ? t.home.nav[0] : t.allJewelry, tagline: "" };
+  return { title: t.allJewelry, tagline: "" };
 }
 
 export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {

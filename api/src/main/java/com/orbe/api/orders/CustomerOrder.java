@@ -48,6 +48,12 @@ public class CustomerOrder {
     String country;
     @Column(nullable = false, length = 1000)
     String note;
+    /** Nullable so the column can be added to a database that already holds orders. */
+    Boolean gift;
+    @Column(length = 120)
+    String recipientName;
+    @Column(length = 40)
+    String recipientPhone;
     @Column(nullable = false, precision = 12, scale = 2)
     BigDecimal delivery = BigDecimal.ZERO;
     /** Includes delivery. */

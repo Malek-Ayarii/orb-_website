@@ -9,17 +9,10 @@ import { useLang } from "./Language";
 import { Picture } from "./Picture";
 import { WishButton } from "./WishButton";
 
-export function Price({ product }: { product: Pick<Product, "price" | "compareAtPrice"> }) {
-  const { lang, t } = useLang();
-  if (!product.compareAtPrice) return <span className="price">{money(product.price, lang)}</span>;
-  return (
-    <span className="price">
-      <span className="visually-hidden">{t.now} </span>
-      <span className="price-sale">{money(product.price, lang)}</span>{" "}
-      <span className="visually-hidden">{t.was} </span>
-      <s>{money(product.compareAtPrice, lang)}</s>
-    </span>
-  );
+/** A pack shows its own price only, never a struck-through one; its page says what the pieces cost separately. */
+export function Price({ product }: { product: Pick<Product, "price"> }) {
+  const { lang } = useLang();
+  return <span className="price">{money(product.price, lang)}</span>;
 }
 
 function CardAction({ product }: { product: Product }) {

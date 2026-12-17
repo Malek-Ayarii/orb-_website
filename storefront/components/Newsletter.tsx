@@ -18,7 +18,7 @@ export function Newsletter() {
   if (state === "joined") return <p role="status" className="joined">{t.joined}</p>;
   return (
     <form className="newsletter-form" onSubmit={join} noValidate>
-      <label>{t.home.nlLabel}<input type="email" name="email" placeholder="nom@exemple.com" autoComplete="email" dir="ltr" required aria-invalid={state === "failed"} /></label>
+      <label>{t.home.nlLabel}<input type="email" name="email" placeholder={t.home.nlPlaceholder} autoComplete="email" dir="ltr" required aria-invalid={state === "failed"} /></label>
       <button className="button" disabled={state === "sending"}>{t.home.nlBtn}</button>
       <p role="alert" className="note note-error">{state === "failed" && t.joinFailed}</p>
     </form>

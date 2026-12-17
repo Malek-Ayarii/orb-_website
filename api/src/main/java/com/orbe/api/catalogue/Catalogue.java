@@ -66,7 +66,7 @@ public final class Catalogue {
             boolean active,
             @NotNull @Size(max = 10, message = "Use up to 10 images.") List<@NotBlank @Pattern(regexp = "^/(art|uploads)/[A-Za-z0-9-]+\\.(svg|jpg|png|webp)$") String> images,
             @NotNull @Size(max = 30) List<@NotBlank @Size(max = 20) String> sizes,
-            @NotNull @Size(max = 10) List<@NotBlank @Pattern(regexp = "^(new|her|him|hearts|hoops|layering|initials)$") String> tags,
+            @NotNull @Size(max = 10) List<@NotBlank @Pattern(regexp = "^(new|her|him|hearts|hoops|layering|initials|pair)$") String> tags,
             @NotNull @Size(max = 120) String nameTn,
             @NotNull @Size(max = 120) String nameEn,
             @NotNull @Size(max = 4000) String descriptionTn,

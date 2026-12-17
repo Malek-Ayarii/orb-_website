@@ -64,7 +64,7 @@ public class Product {
     @BatchSize(size = 100)
     List<String> sizes = new ArrayList<>();
 
-    /** Where the store shows it: new, her, him, hearts, hoops, layering, initials. */
+    /** Where the store shows it: new, her, him, hearts, hoops, layering, initials; pair takes one size per ring. */
     @ElementCollection
     @OrderColumn(name = "position")
     @BatchSize(size = 100)
@@ -92,6 +92,15 @@ public class Product {
 
     public List<String> getSizes() {
         return sizes;
+    }
+
+    /** A pair of rings, such as the couple pack, takes one size per ring: "slim + wide". */
+    public boolean acceptsSize(String size) {
+        if (sizes.isEmpty()) return size == null;
+        if (size == null) return false;
+        if (!tags.contains("pair")) return sizes.contains(size);
+        String[] both = size.split(" \\+ ", -1);
+        return both.length == 2 && sizes.contains(both[0]) && sizes.contains(both[1]);
     }
 
     public String firstImage() {

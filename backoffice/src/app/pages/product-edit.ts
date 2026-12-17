@@ -5,7 +5,7 @@ import { Api, Category, Product, ProductInput, explain } from '../api';
 
 const TAGS = [
   ['new', 'New badge'], ['her', 'Gifts for her'], ['him', 'Gifts for him'], ['hearts', 'Hearts'],
-  ['hoops', 'Hoops'], ['layering', 'Layering'], ['initials', 'Initials'],
+  ['hoops', 'Hoops'], ['layering', 'Layering'], ['initials', 'Initials'], ['pair', 'Pair: a size for each ring'],
 ];
 const blank = (): ProductInput => ({
   version: null, name: '', slug: '', description: '', categoryId: null, price: null, compareAtPrice: null,
@@ -32,13 +32,13 @@ const blank = (): ProductInput => ({
           <section class="form">
             <div class="row">
               <label>Name in French <input name="name" lang="fr" maxlength="120" [(ngModel)]="m.name" /> <span class="error">{{ fields()['name'] }}</span></label>
-              <label>Name in Tunisian <input name="nameTn" lang="ar" dir="rtl" maxlength="120" [(ngModel)]="m.nameTn" /> <span class="error">{{ fields()['nameTn'] }}</span></label>
+              <label>Name in Arabic <input name="nameTn" lang="ar" dir="rtl" maxlength="120" [(ngModel)]="m.nameTn" /> <span class="error">{{ fields()['nameTn'] }}</span></label>
               <label>Name in English <input name="nameEn" lang="en" maxlength="120" [(ngModel)]="m.nameEn" /> <span class="error">{{ fields()['nameEn'] }}</span></label>
             </div>
             <label>Description in French <textarea name="description" lang="fr" rows="3" maxlength="4000" [(ngModel)]="m.description"></textarea> <span class="error">{{ fields()['description'] }}</span></label>
-            <label>Description in Tunisian <textarea name="descriptionTn" lang="ar" dir="rtl" rows="3" maxlength="4000" [(ngModel)]="m.descriptionTn"></textarea> <span class="error">{{ fields()['descriptionTn'] }}</span></label>
+            <label>Description in Arabic <textarea name="descriptionTn" lang="ar" dir="rtl" rows="3" maxlength="4000" [(ngModel)]="m.descriptionTn"></textarea> <span class="error">{{ fields()['descriptionTn'] }}</span></label>
             <label>Description in English <textarea name="descriptionEn" lang="en" rows="3" maxlength="4000" [(ngModel)]="m.descriptionEn"></textarea> <span class="error">{{ fields()['descriptionEn'] }}</span></label>
-            <p class="hint">If Tunisian or English is left empty, the store shows the French.</p>
+            <p class="hint">If Arabic or English is left empty, the store shows the French.</p>
             <div class="row">
               <label>Price in DT <input name="price" type="number" min="0" step="0.01" [(ngModel)]="m.price" /> <span class="error">{{ fields()['price'] }}</span></label>
               <label>Price before the offer <input name="compareAtPrice" type="number" min="0" step="0.01" [(ngModel)]="m.compareAtPrice" /> <span class="error">{{ fields()['compareAtPrice'] }}</span></label>

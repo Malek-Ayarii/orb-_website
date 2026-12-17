@@ -24,7 +24,7 @@ import { Api, Subscriber, explain } from '../api';
   `,
 })
 export class Subscribers {
-  readonly language = { fr: 'French', tn: 'Tunisian', en: 'English' };
+  readonly language: Record<Subscriber['language'], string> = { fr: 'French', ar: 'Arabic', tn: 'Arabic', en: 'English' };
   readonly list = signal<Subscriber[] | null>(null);
   readonly error = signal('');
   readonly copied = signal(false);

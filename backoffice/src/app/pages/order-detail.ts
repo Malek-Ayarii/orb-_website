@@ -52,8 +52,13 @@ const ACTION: Record<Status, string> = { NEW: 'Reopen', CONFIRMED: 'Confirm orde
             @if (o.email) { <br /><a [href]="'mailto:' + o.email">{{ o.email }}</a> }
           </address>
           <h2>Deliver to</h2>
+          @if (o.recipientName) {
+            <address>{{ o.recipientName }}<br /><a [href]="'tel:' + o.recipientPhone">{{ o.recipientPhone }}</a></address>
+            <p>Someone else receives this parcel and pays on delivery.</p>
+          }
           <address>{{ o.address }}<br />{{ o.postalCode }} {{ o.city }}<br />{{ o.country }}</address>
-          @if (o.note) { <h2>Note</h2> <p class="pre">{{ o.note }}</p> }
+          @if (o.gift) { <h2>Gift</h2> <p>Pack it as a gift: leave every price off the packing slip.</p> }
+          @if (o.note) { <h2>{{ o.gift ? 'Card message' : 'Note' }}</h2> <p class="pre">{{ o.note }}</p> }
         </section>
       </div>
     }

@@ -31,7 +31,7 @@ export function LanguageSwitch() {
   return (
     <div role="group" aria-label="Langue / Language / اللغة" className="langs" aria-busy={pending}>
       {LANGS.map((lang) => (
-        <button key={lang} type="button" lang={lang === "tn" ? "ar" : lang} aria-pressed={lang === current} onClick={() => pick(lang)}>{LANG_LABEL[lang]}</button>
+        <button key={lang} type="button" lang={lang} aria-pressed={lang === current} onClick={() => pick(lang)}>{LANG_LABEL[lang]}</button>
       ))}
     </div>
   );

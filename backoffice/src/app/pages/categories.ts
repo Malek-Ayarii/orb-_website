@@ -8,16 +8,16 @@ type Row = { id: number | null; input: CategoryInput };
   imports: [FormsModule],
   template: `
     <div class="title"><h1>Categories</h1><button type="button" class="primary" [disabled]="adding()" (click)="add()">Add category</button></div>
-    <p>If Tunisian or English is left empty, the store shows the French. The home page and menu link to bagues, boucles, colliers and packs, so keep those four web addresses.</p>
+    <p>If Arabic or English is left empty, the store shows the French. The home page and menu link to bagues, boucles, colliers and packs, so keep those four web addresses.</p>
     <p role="status" class="success">{{ message() }}</p>
     <p role="alert" class="error">{{ error() }}</p>
     @for (row of rows(); track row) {
       <form class="category" (ngSubmit)="save(row)" [attr.aria-label]="row.input.name || 'New category'">
         <label>Name in French <input name="name" lang="fr" maxlength="80" [(ngModel)]="row.input.name" /></label>
-        <label>Name in Tunisian <input name="nameTn" lang="ar" dir="rtl" maxlength="80" [(ngModel)]="row.input.nameTn" /></label>
+        <label>Name in Arabic <input name="nameTn" lang="ar" dir="rtl" maxlength="80" [(ngModel)]="row.input.nameTn" /></label>
         <label>Name in English <input name="nameEn" lang="en" maxlength="80" [(ngModel)]="row.input.nameEn" /></label>
         <label>Line in French <input name="tagline" lang="fr" maxlength="200" [(ngModel)]="row.input.tagline" /></label>
-        <label>Line in Tunisian <input name="taglineTn" lang="ar" dir="rtl" maxlength="200" [(ngModel)]="row.input.taglineTn" /></label>
+        <label>Line in Arabic <input name="taglineTn" lang="ar" dir="rtl" maxlength="200" [(ngModel)]="row.input.taglineTn" /></label>
         <label>Line in English <input name="taglineEn" lang="en" maxlength="200" [(ngModel)]="row.input.taglineEn" /></label>
         <label>Web address <input name="slug" maxlength="80" placeholder="Made from the name" [(ngModel)]="row.input.slug" /></label>
         <label>Position <input name="position" type="number" step="1" [(ngModel)]="row.input.position" /></label>

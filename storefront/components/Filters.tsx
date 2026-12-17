@@ -2,7 +2,7 @@
 
 import Form from "next/form";
 import { useRef } from "react";
-import { material } from "@/lib/i18n";
+import { countPieces, material } from "@/lib/i18n";
 import type { Facets } from "@/lib/types";
 import { useLang } from "./Language";
 
@@ -30,7 +30,7 @@ export function Filters({ facets, metal, gemstone, minPrice, maxPrice, sort, kee
     <Form action="/shop" ref={form} className="filters" scroll={false}>
       {Object.entries(keep).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
       <div className="filters-top">
-        <p role="status">{total} {total === 1 || (lang === "tn" && total > 10) ? t.piece : t.pieces}</p>
+        <p role="status">{countPieces(total, lang, t)}</p>
         <label>{t.sortBy}{" "}
           <select name="sort" defaultValue={sort} onChange={apply}>{SORTS.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}</select>
         </label>

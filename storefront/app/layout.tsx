@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Amiri, Cormorant_Garamond, Jost, Tajawal } from "next/font/google";
 import Link from "next/link";
-import { Countdown } from "@/components/Countdown";
 import { Header } from "@/components/Header";
 import { Icon, type IconName } from "@/components/Icon";
 import { LanguageProvider, LanguageSwitch } from "@/components/Language";
-import { endOfDay, getSettings, isUpcoming } from "@/lib/api";
+import { TabBar } from "@/components/TabBar";
+import { getSettings } from "@/lib/api";
 import { HTML_LANG, fill } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import "./globals.css";
@@ -18,6 +18,9 @@ const tajawal = Tajawal({ subsets: ["arabic", "latin"], weight: ["400", "500", "
 // Prices, stock and settings change at any time, so every page is rendered on request.
 export const dynamic = "force-dynamic";
 
+// Lets the phone tab bar sit above the home indicator rather than under it.
+export const viewport: Viewport = { viewportFit: "cover" };
+
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getLang();
   return { title: { default: t.metaTitle, template: "%s | Orbelle" }, description: t.metaDescription };
@@ -26,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const FOOTER_LINKS = [
   ["/suivi", "/info/livraison", "/info/retours", "/info/tailles", "/info/contact"],
   ["/info/histoire", "/info/atelier", "/info/entretien", "/info/journal"],
-  ["/info/livraison", "/info/livraison", "/info/livraison"],
+  ["/info/livraison", "/info/contact", "/guide"],
 ];
 const LEGAL_LINKS = ["/info/confidentialite", "/info/conditions", "/info/accessibilite", "/info/plan"];
 
@@ -36,32 +39,31 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const settings = await getSettings().catch(() => null);
   const h = t.home;
   const whatsapp = settings?.whatsapp ? `https://wa.me/${settings.whatsapp}` : null;
-  const social: [IconName, string, string | null][] = [
+  const links: [IconName, string, string | null][] = [
     ["instagram", "Instagram", settings?.instagram || null],
     ["tiktok", "TikTok", settings?.tiktok || null],
     ["facebook", "Facebook", settings?.facebook || null],
-    ["chat", "WhatsApp", whatsapp ?? "/info/contact"],
+    ["chat", "WhatsApp", whatsapp],
   ];
+  const social = links.filter((entry): entry is [IconName, string, string] => entry[2] !== null);
 
   return (
-    <html lang={HTML_LANG[lang]} dir={lang === "tn" ? "rtl" : "ltr"} data-lang={lang} data-scroll-behavior="smooth" className={`${cormorant.variable} ${jost.variable} ${amiri.variable} ${tajawal.variable}`}>
+    <html lang={HTML_LANG[lang]} dir={lang === "ar" ? "rtl" : "ltr"} data-lang={lang} data-scroll-behavior="smooth" className={`${cormorant.variable} ${jost.variable} ${amiri.variable} ${tajawal.variable}`}>
       <body id="top">
         <LanguageProvider lang={lang}>
           <a href="#main" className="skip">{t.skip}</a>
-          {settings && isUpcoming(settings.offerEnds) && (
+          {/* Free delivery from this amount is permanent, so the bar states it without a deadline. */}
+          {settings && (
             <div className="announce">
               <span className="announce-text">{fill(h.ann, { x: settings.freeDeliveryFrom })}</span>
-              <span className="announce-ends">{h.ends} <Countdown until={endOfDay(settings.offerEnds)} day={t.day} /></span>
-              <Link href="/shop?sale=true">{h.annLink}</Link>
             </div>
           )}
           <div className="utility">
             <div className="wrap">
               <div className="utility-links">
                 <Link href="/guide">{h.uGift}</Link>
-                <Link href="/info/atelier">{h.uVisit}</Link>
                 <Link href="/info/contact">{h.uHelp}</Link>
-                <a href={whatsapp ?? "/info/contact"} className="utility-wa">{h.uWa}</a>
+                {whatsapp && <a href={whatsapp} className="utility-wa">{h.uWa}</a>}
               </div>
               <LanguageSwitch />
             </div>
@@ -70,18 +72,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="main">{children}</main>
           <footer className="footer">
             <div className="wrap footer-columns">
-              {h.foot.map(([title, links], column) => (
+              {h.foot.map(([title, labels], column) => (
                 <div key={title}>
                   <h2>{title}</h2>
-                  {links.map((label, i) => <Link key={label} href={FOOTER_LINKS[column][i]}>{label}</Link>)}
+                  {labels.map((label, i) => <Link key={label} href={FOOTER_LINKS[column][i]}>{label}</Link>)}
                 </div>
               ))}
-              <div>
-                <h2>{h.follow}</h2>
-                <div className="social">
-                  {social.map(([icon, label, href]) => href && <a key={icon} href={href} aria-label={label}><Icon name={icon} size={18} /></a>)}
+              {social.length > 0 && (
+                <div>
+                  <h2>{h.follow}</h2>
+                  <div className="social">
+                    {social.map(([icon, label, href]) => <a key={icon} href={href} aria-label={label}><Icon name={icon} size={18} /></a>)}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
             <div className="wrap footer-end">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -90,6 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <a href="#top">{h.top} ↑</a>
             </div>
           </footer>
+          <TabBar />
         </LanguageProvider>
       </body>
     </html>

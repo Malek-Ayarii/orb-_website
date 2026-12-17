@@ -31,6 +31,11 @@ public final class Orders {
             @Size(max = 20) String postalCode,
             @Size(max = 80) String country,
             @Size(max = 1000, message = "Keep the note under 1000 characters.") String note,
+            /** A gift: the packing slip carries no prices. */
+            Boolean gift,
+            /** Set when someone else receives the parcel; that person pays on delivery. */
+            @Size(max = 120) String recipientName,
+            @Size(max = 40) String recipientPhone,
             @NotEmpty(message = "Your bag is empty.") @Size(max = 50) List<@Valid @NotNull LineInput> lines) {
     }
 
@@ -42,10 +47,10 @@ public final class Orders {
 
     public record OrderView(Long id, String number, OrderStatus status, List<OrderStatus> nextStatuses, String customerName, String email,
                             String phone, String address, String city, String postalCode, String country, String note,
-                            BigDecimal delivery, BigDecimal total, Instant createdAt, List<LineView> lines) {
+                            boolean gift, String recipientName, String recipientPhone, BigDecimal delivery, BigDecimal total, Instant createdAt, List<LineView> lines) {
         static OrderView of(CustomerOrder o) {
             return new OrderView(o.id, o.number, o.status, o.status.next().stream().sorted().toList(), o.customerName, o.email, o.phone,
-                    o.address, o.city, o.postalCode, o.country, o.note, o.delivery, o.total, o.createdAt, o.lines.stream().map(LineView::of).toList());
+                    o.address, o.city, o.postalCode, o.country, o.note, Boolean.TRUE.equals(o.gift), o.recipientName, o.recipientPhone, o.delivery, o.total, o.createdAt, o.lines.stream().map(LineView::of).toList());
         }
     }
 

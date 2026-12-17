@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api")
 public class SettingsController {
-    public record Signup(@NotBlank @Email @Size(max = 200) String email, @NotNull @Pattern(regexp = "fr|tn|en") String language) {
+    public record Signup(@NotBlank @Email @Size(max = 200) String email, @NotNull @Pattern(regexp = "fr|ar|tn|en") String language) {
     }
 
     public record SubscriberView(String email, String language, Instant createdAt) {

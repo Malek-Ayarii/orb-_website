@@ -33,7 +33,7 @@ class StoreTest {
 
     @Test
     void shopFiltersAndSearchesInEveryLanguage() throws Exception {
-        mvc.perform(get("/api/products")).andExpect(status().isOk()).andExpect(jsonPath("$.total").value(12));
+        mvc.perform(get("/api/products")).andExpect(status().isOk()).andExpect(jsonPath("$.total").value(11));
         mvc.perform(get("/api/products?category=bagues&gemstone=Zircon")).andExpect(jsonPath("$.total").value(1));
         mvc.perform(get("/api/products?tag=him")).andExpect(jsonPath("$.total").value(5));
         mvc.perform(get("/api/products?q=argent zircon")).andExpect(jsonPath("$.total").value(1));
@@ -73,7 +73,7 @@ class StoreTest {
         mvc.perform(json(put("/api/admin/settings"), changed.deepCopy().put("instagram", "javascript:alert(1)").toString()).header("Authorization", token())).andExpect(status().isBadRequest());
         mvc.perform(json(put("/api/admin/settings"), changed.put("whatsapp", "21620123456").toString()).header("Authorization", token())).andExpect(jsonPath("$.whatsapp").value("21620123456"));
         for (int i = 0; i < 2; i++) {
-            mvc.perform(json(post("/api/newsletter"), "{\"email\":\"Amira@example.com\",\"language\":\"tn\"}")).andExpect(status().isNoContent());
+            mvc.perform(json(post("/api/newsletter"), "{\"email\":\"Amira@example.com\",\"language\":\"ar\"}")).andExpect(status().isNoContent());
         }
         mvc.perform(get("/api/admin/subscribers")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/admin/subscribers").header("Authorization", token())).andExpect(jsonPath("$.length()").value(1));
@@ -116,9 +116,26 @@ class StoreTest {
     }
 
     @Test
+    void aPairTakesOneSizePerRingAndARecipientNeedsBothDetails() throws Exception {
+        JsonNode pair = product("pack-duo-couple");
+        String line = "{\"productId\":" + pair.get("id") + ",\"size\":\"%s\",\"quantity\":1}";
+        mvc.perform(json(post("/api/orders"), checkout(line.formatted("52")))).andExpect(status().isConflict());
+        mvc.perform(json(post("/api/orders"), checkout(line.formatted("52 + 99")))).andExpect(status().isConflict());
+        String onlyName = checkout(line.formatted("52 + 60")).replaceFirst("\\{", "{\"recipientName\":\"Amira\",");
+        mvc.perform(json(post("/api/orders"), onlyName)).andExpect(status().isBadRequest());
+        int before = product("pack-duo-couple").get("stock").asInt();
+        String gift = checkout(line.formatted("52 + 60")).replaceFirst("\\{", "{\"gift\":true,\"recipientName\":\"Amira\",\"recipientPhone\":\"20 123 456\",");
+        mvc.perform(json(post("/api/orders"), gift)).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.gift").value(true)).andExpect(jsonPath("$.recipientName").value("Amira"))
+                .andExpect(jsonPath("$.lines[0].size").value("52 + 60"));
+        assertThat(product("pack-duo-couple").get("stock").asInt()).isEqualTo(before - 1);
+    }
+
+    @Test
     void simultaneousOrdersCannotOversell() throws Exception {
-        JsonNode line = product("pack-duo-couple"); // 6 in stock
-        String body = checkout("{\"productId\":" + line.get("id") + ",\"quantity\":1}");
+        JsonNode line = product("pack-duo-couple");
+        int stock = line.get("stock").asInt(); // Another test may already have bought one.
+        String body = checkout("{\"productId\":" + line.get("id") + ",\"size\":\"52 + 60\",\"quantity\":1}");
         Callable<Integer> buy = () -> mvc.perform(json(post("/api/orders"), body)).andReturn().getResponse().getStatus();
         try (var pool = Executors.newFixedThreadPool(8)) {
             var results = pool.invokeAll(IntStream.range(0, 12).mapToObj(i -> buy).toList());
@@ -126,7 +143,7 @@ class StoreTest {
             for (var result : results) {
                 created += result.get() == 201 ? 1 : 0;
             }
-            assertThat(created).isEqualTo(6);
+            assertThat(created).isEqualTo(stock);
         }
         assertThat(product("pack-duo-couple").get("stock").asInt()).isZero();
     }

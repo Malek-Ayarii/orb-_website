@@ -90,12 +90,18 @@ export function setQuantity(target: BagLine, quantity: number) {
   bag.write(bag.read().flatMap((line) => (same(line, target.productId, target.size) ? (quantity > 0 ? [{ ...line, quantity }] : []) : [line])));
 }
 
+/** Puts a removed line back where it was, for undo. */
+export function restoreLine(line: BagLine, index: number) {
+  const lines = bag.read().filter((l) => !same(l, line.productId, line.size));
+  bag.write([...lines.slice(0, index), line, ...lines.slice(index)]);
+}
+
 export const clearBag = () => bag.write([]);
 
 /** Brings saved prices and stock up to date, so the total shown is the total ordered. */
 export async function refreshBag() {
   const slugs = [...new Set(bag.read().map((line) => line.slug))];
-  const latest = new Map<string, { price: number; stock: number }>();
+  const latest = new Map<string, { price: number; stock: number; name?: string; nameTn?: string; nameEn?: string }>();
   await Promise.all(
     slugs.map(async (slug) => {
       try {
@@ -110,7 +116,14 @@ export async function refreshBag() {
   const lines = bag.read();
   const next = lines.map((line) => {
     const now = latest.get(line.slug);
-    return now ? { ...line, price: now.stock > 0 ? now.price : line.price, stock: now.stock } : line;
+    return now
+      ? {
+          ...line,
+          price: now.stock > 0 ? now.price : line.price,
+          stock: now.stock,
+          ...(now.name ? { name: now.name, nameTn: now.nameTn ?? line.nameTn, nameEn: now.nameEn ?? line.nameEn } : {}),
+        }
+      : line;
   });
   if (JSON.stringify(next) !== JSON.stringify(lines)) bag.write(next);
 }

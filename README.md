@@ -35,11 +35,11 @@ Run the API tests with `mvn test` in `api`.
 
 ## Languages
 
-The store is in French (default), Tunisian and English. The choice is kept in a `lang` cookie.
+The store is in French (default), Standard Arabic and English. The choice is kept in a `lang` cookie.
 
 - Home page text: `storefront/lib/home-copy.ts`. Other store text: `storefront/lib/i18n.ts`.
 - Delivery, returns, size guide, privacy and similar pages: `storefront/lib/info-copy.ts`.
-- Product and category text: the back office. Tunisian and English fall back to French when empty.
+- Product and category text: the back office. Arabic and English fall back to French when empty.
 
 ## Settings
 

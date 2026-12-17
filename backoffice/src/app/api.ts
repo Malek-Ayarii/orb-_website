@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-/** Names and texts are in French, with Tunisian and English versions. An empty version shows the French. */
+/** Names and texts are in French, with Arabic and English versions. An empty version shows the French. */
 export type Category = {
   id: number; slug: string; name: string; tagline: string; position: number;
   nameTn: string; nameEn: string; taglineTn: string; taglineEn: string;
@@ -25,14 +25,15 @@ export const STATUS_LABEL: Record<Status, string> = { NEW: 'New', CONFIRMED: 'Co
 
 export type Order = {
   id: number; number: string; status: Status; nextStatuses: Status[]; customerName: string; email: string; phone: string;
-  address: string; city: string; postalCode: string; country: string; note: string; delivery: number; total: number; createdAt: string;
+  address: string; city: string; postalCode: string; country: string; note: string;
+  gift: boolean; recipientName: string | null; recipientPhone: string | null; delivery: number; total: number; createdAt: string;
   lines: { productId: number; name: string; image: string | null; size: string | null; unitPrice: number; quantity: number }[];
 };
 export type Settings = {
   deliveryFee: number | null; freeDeliveryFrom: number | null; giftLimit: number | null; warrantyMonths: number | null;
   offerEnds: string | null; orderBefore: string | null; whatsapp: string; instagram: string; tiktok: string; facebook: string;
 };
-export type Subscriber = { email: string; language: 'fr' | 'tn' | 'en'; createdAt: string };
+export type Subscriber = { email: string; language: 'fr' | 'ar' | 'tn' | 'en'; createdAt: string };
 export type Totals = { value: number; orders: number; pieces: number };
 export type Sales = {
   current: Totals; previous: Totals;

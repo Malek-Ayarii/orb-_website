@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategories, getSettings } from "@/lib/api";
-import { fill, money, nameOf, type Lang } from "@/lib/i18n";
+import { arabicMonths, fill, money, nameOf, type Lang } from "@/lib/i18n";
 import { INFO, WITH_WHATSAPP } from "@/lib/info-copy";
 import { getLang } from "@/lib/lang";
 
@@ -38,11 +38,12 @@ export default async function Info({ params }: Props) {
   const [{ lang, t }, settings] = await Promise.all([getLang(), getSettings()]);
   const content = find(page, lang);
   if (!content) notFound();
-  const values = { fee: money(settings.deliveryFee, lang), free: money(settings.freeDeliveryFrom, lang), months: settings.warrantyMonths };
+  // A warranty of 0 months means none is promised: its heading and the line after it go.
+  const values = { fee: money(settings.deliveryFee, lang), free: money(settings.freeDeliveryFrom, lang), months: lang === "ar" ? arabicMonths(settings.warrantyMonths) : settings.warrantyMonths };
   return (
     <div className="wrap page prose">
       <h1>{content.title}</h1>
-      {content.body.map((line) => (line.startsWith("## ") ? <h2 key={line}>{fill(line.slice(3), values)}</h2> : <p key={line}>{fill(line, values)}</p>))}
+      {content.body.filter((_, i, body) => settings.warrantyMonths > 0 || !/\{months\}/.test(body[i]) && !/\{months\}/.test(body[i - 1] ?? "")).map((line) => (line.startsWith("## ") ? <h2 key={line}>{fill(line.slice(3), values)}</h2> : <p key={line}>{fill(line, values)}</p>))}
       {settings.whatsapp && WITH_WHATSAPP.includes(page) && <a href={`https://wa.me/${settings.whatsapp}`} className="button">{t.writeUs}</a>}
     </div>
   );
